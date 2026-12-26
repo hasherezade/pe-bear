@@ -20,7 +20,7 @@ APP_PATH="./build_qt6/pe-bear/"
 rm -rf $APP_PATH/PE-bear.app
 
 #build stuff
-./build_qt6.sh
+./build_qt6.sh || exit 1
 
 #strip the created build
 strip $APP_PATH/PE-bear.app/Contents/MacOS/PE-bear
@@ -37,4 +37,6 @@ if [[ $? == 0 ]]; then
 	zip $ZIP_OUT ./PE-bear.app -r
 	echo "Wrapped: "$ZIP_OUT
 	cd $CURR_DIR
+else
+	exit 1
 fi

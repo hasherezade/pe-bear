@@ -36,7 +36,7 @@ mkdir build_qt6
 echo "[+] build directory created"
 cd build_qt6
 cmake -DCMAKE_INSTALL_PREFIX:PATH=$(pwd) ..
-cmake --build . --target install
+cmake --build . --target install || exit 1
 make
 cd ..
 
