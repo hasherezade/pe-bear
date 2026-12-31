@@ -89,6 +89,7 @@ void CommentHandler::clear()
 	}
 	this->commentsVec.clear();
 	this->commentsMap.clear();
+	hadComments = false;
 }
 
 QString CommentHandler::getCommentAt(offset_t rva)
@@ -152,7 +153,10 @@ bool CommentHandler::saveToFile(QString fileName)
 {
 	QMutexLocker ml(&m_loadMutex);
 
-	if (isLoaded == false && this->commentsVec.size() == 0) {
+	if (t != NULL) {
+		return false;
+	}
+	if (!hadComments && commentsVec.empty()) {
 		return true;
 	}
 
@@ -172,7 +176,11 @@ bool CommentHandler::saveToFile(QString fileName)
 		QString line = offsetStr + DELIMITER + qComment;
 		out << line << '\n';
 	}
-	fOut.close();
+	out.flush();
+	if (out.status() != QTextStream::Ok || !fOut.flush()) {
+		return false;
+	}
+	hadComments = true;
 	return true;
 }
 
@@ -189,6 +197,7 @@ void CommentHandler::onLoaded()
 	// delete loader thread:
 	delete this->t;
 	this->t = NULL;
+	hadComments = !commentsVec.empty();
 	emit commentsUpdated();
 }
 
