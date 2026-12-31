@@ -33,7 +33,7 @@ protected slots:
 	void onLoaded();
 
 public:
-	CommentHandler() : QObject(), isLoaded(false), t(NULL) {}
+	CommentHandler() : QObject(), hadComments(false), t(NULL) {}
 	~CommentHandler() { clear(); }
 
 	QString getCommentAt(offset_t rva);
@@ -62,7 +62,6 @@ protected:
 		void run();
 		void loadFromQFile(QString path);
 
-		bool isLoaded;
 		QString fPath;
 		CommentHandler *cmntHndl;
 
@@ -79,7 +78,7 @@ protected:
 	void clear();
 
 	std::map<offset_t, Comment*> commentsMap;
-	bool isLoaded; //indicates if tags are fresh or loaded from file
+	bool hadComments; // Save an empty list only after loading or saving tags
 	QMutex m_loadMutex;
 	LoaderThread *t;
 
