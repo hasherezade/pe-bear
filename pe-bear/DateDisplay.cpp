@@ -4,7 +4,7 @@
 
 QString getDateString(const quint64 timestamp)
 {
-	if (timestamp == 0 || timestamp == (-1)) {
+	if (timestamp == 0 || timestamp == 0xFFFFFFFFu || timestamp == quint64(-1)) {
 		return "";
 	}
 	const time_t rawtime = (const time_t)timestamp;
